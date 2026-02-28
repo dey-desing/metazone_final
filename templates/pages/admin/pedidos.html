@@ -1,0 +1,61 @@
+{{define "content"}}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="sidebar-item"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item active"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item"><i class="fa fa-users"></i> Usuarios</a>
+  </aside>
+  <div class="admin-content">
+    <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.3rem">Pedidos</h2>
+    <p style="color:var(--mz-gray);margin-bottom:2rem">Gestión de todos los pedidos del sistema</p>
+
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;overflow:hidden">
+      <table class="mz-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Método</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+            <th>Cambiar estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .Datos}}
+          {{range .Datos}}
+          <tr>
+            <td style="font-weight:700">#{{.ID}}</td>
+            <td style="font-size:0.88rem">{{.UsuarioNombre}}</td>
+            <td style="font-weight:700;color:var(--mz-blue)">${{printf "%.2f" .Total}}</td>
+            <td style="font-size:0.85rem;color:var(--mz-gray)">{{.MetodoPago}}</td>
+            <td><span class="mz-tag tag-{{.Estado}}">{{.Estado}}</span></td>
+            <td style="font-size:0.82rem;color:var(--mz-gray)">{{.CreadoEn.Format "02/01/06"}}</td>
+            <td>
+              <form action="/admin/pedidos/{{.ID}}/estado" method="POST" style="display:flex;gap:0.4rem">
+                <select name="estado" style="border:2px solid var(--mz-border);border-radius:8px;padding:0.25rem 0.5rem;font-size:0.8rem">
+                  <option value="pendiente"  {{if eq .Estado "pendiente"}}selected{{end}}>Pendiente</option>
+                  <option value="procesando" {{if eq .Estado "procesando"}}selected{{end}}>Procesando</option>
+                  <option value="enviado"    {{if eq .Estado "enviado"}}selected{{end}}>Enviado</option>
+                  <option value="entregado"  {{if eq .Estado "entregado"}}selected{{end}}>Entregado</option>
+                  <option value="cancelado"  {{if eq .Estado "cancelado"}}selected{{end}}>Cancelado</option>
+                </select>
+                <button type="submit" class="btn-primary" style="padding:0.3rem 0.6rem;font-size:0.75rem">
+                  <i class="fa fa-check"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {{end}}
+          {{else}}
+          <tr><td colspan="7" style="text-align:center;color:var(--mz-gray);padding:2rem">No hay pedidos aún.</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

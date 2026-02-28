@@ -1,0 +1,144 @@
+{{define "content"}}
+<div style="padding:2rem 1.5rem">
+  <div class="container" style="max-width:900px">
+    <div class="page-hero">
+      <h1><i class="fa fa-lock"></i> Finalizar compra</h1>
+      <p>Completa tu pedido de forma segura</p>
+    </div>
+
+    {{if .Error}}
+    <div class="mz-alert error"><i class="fa fa-circle-exclamation"></i> {{.Error}}</div>
+    {{end}}
+
+    <form action="/pago" method="POST">
+      <div class="columns">
+        <!-- Datos de envío y pago -->
+        <div class="column is-7">
+          <!-- Dirección -->
+          <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.2rem">
+              <i class="fa fa-map-marker-alt" style="color:var(--mz-blue)"></i> Dirección de envío
+            </h3>
+            <div class="form-group">
+              <label class="mz-label">Dirección completa</label>
+              <input type="text" name="direccion" class="mz-input" placeholder="Calle, número, ciudad, país" required>
+            </div>
+            <div class="form-group">
+              <label class="mz-label">Notas adicionales (opcional)</label>
+              <textarea name="notas" class="mz-input" rows="2" placeholder="Instrucciones para el repartidor..."></textarea>
+            </div>
+          </div>
+
+          <!-- Método de pago -->
+          <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.2rem">
+              <i class="fa fa-credit-card" style="color:var(--mz-blue)"></i> Método de pago
+            </h3>
+
+            <div style="display:flex;flex-direction:column;gap:0.75rem">
+              <!-- Tarjeta -->
+              <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:2px solid var(--mz-border);border-radius:12px;cursor:pointer;transition:border-color 0.2s" id="label-tarjeta">
+                <input type="radio" name="metodo_pago" value="tarjeta" onchange="togglePago(this)">
+                <i class="fa fa-credit-card" style="font-size:1.3rem;color:var(--mz-blue);width:24px"></i>
+                <div>
+                  <p style="font-weight:600;font-size:0.9rem">Tarjeta de crédito/débito</p>
+                  <p style="font-size:0.78rem;color:var(--mz-gray)">Visa, Mastercard, American Express</p>
+                </div>
+              </label>
+              <!-- Campos tarjeta (ocultos por defecto) -->
+              <div id="campos-tarjeta" style="display:none;padding:1rem;background:var(--mz-bg);border-radius:10px">
+                <div class="form-group">
+                  <label class="mz-label">Número de tarjeta</label>
+                  <input type="text" name="num_tarjeta" class="mz-input" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div class="columns">
+                  <div class="column">
+                    <label class="mz-label">Vencimiento</label>
+                    <input type="text" name="vencimiento" class="mz-input" placeholder="MM/AA">
+                  </div>
+                  <div class="column">
+                    <label class="mz-label">CVV</label>
+                    <input type="text" name="cvv" class="mz-input" placeholder="123" maxlength="4">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transferencia -->
+              <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:2px solid var(--mz-border);border-radius:12px;cursor:pointer;transition:border-color 0.2s">
+                <input type="radio" name="metodo_pago" value="transferencia" onchange="togglePago(this)">
+                <i class="fa fa-building-columns" style="font-size:1.3rem;color:var(--mz-blue);width:24px"></i>
+                <div>
+                  <p style="font-weight:600;font-size:0.9rem">Transferencia bancaria</p>
+                  <p style="font-size:0.78rem;color:var(--mz-gray)">Recibirás los datos al confirmar</p>
+                </div>
+              </label>
+
+              <!-- Contra entrega -->
+              <label style="display:flex;align-items:center;gap:1rem;padding:1rem;border:2px solid var(--mz-border);border-radius:12px;cursor:pointer;transition:border-color 0.2s">
+                <input type="radio" name="metodo_pago" value="contra_entrega" onchange="togglePago(this)">
+                <i class="fa fa-house" style="font-size:1.3rem;color:var(--mz-blue);width:24px"></i>
+                <div>
+                  <p style="font-weight:600;font-size:0.9rem">Pago contra entrega</p>
+                  <p style="font-size:0.78rem;color:var(--mz-gray)">Paga en efectivo al recibir</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="column is-5">
+          <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem;position:sticky;top:80px">
+            <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.2rem">Tu pedido</h3>
+
+            {{if .Datos}}
+            {{range .Datos.Items}}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;font-size:0.88rem">
+              <span style="color:var(--mz-text)">{{.Nombre}} <span style="color:var(--mz-gray)">x{{.Cantidad}}</span></span>
+              <span style="font-weight:600">${{printf "%.2f" .Subtotal}}</span>
+            </div>
+            {{end}}
+            <hr style="border:1.5px solid var(--mz-border);margin:1rem 0">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem">
+              <span style="color:var(--mz-gray)">Subtotal</span><span>${{printf "%.2f" .Datos.Subtotal}}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.9rem">
+              <span style="color:var(--mz-gray)">Envío</span>
+              {{if eq .Datos.Envio 0.0}}
+                <span style="color:var(--mz-success)">Gratis</span>
+              {{else}}
+                <span>${{printf "%.2f" .Datos.Envio}}</span>
+              {{end}}
+            </div>
+            <hr style="border:1.5px solid var(--mz-border);margin:1rem 0">
+            <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:800;margin-bottom:1.5rem">
+              <span>Total</span>
+              <span style="color:var(--mz-blue)">${{printf "%.2f" .Datos.Total}}</span>
+            </div>
+            {{end}}
+
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem">
+              <i class="fa fa-check"></i> Confirmar pedido
+            </button>
+            <p style="text-align:center;margin-top:0.75rem;font-size:0.78rem;color:var(--mz-gray)">
+              <i class="fa fa-lock"></i> Pago 100% seguro y encriptado
+            </p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function togglePago(radio) {
+  // Resaltar la opción seleccionada
+  document.querySelectorAll('[name="metodo_pago"]').forEach(r => {
+    r.closest('label').style.borderColor = 'var(--mz-border)';
+  });
+  radio.closest('label').style.borderColor = 'var(--mz-blue)';
+  // Mostrar/ocultar campos de tarjeta
+  document.getElementById('campos-tarjeta').style.display = radio.value === 'tarjeta' ? 'block' : 'none';
+}
+</script>
+{{end}}

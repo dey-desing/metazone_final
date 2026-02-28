@@ -1,0 +1,78 @@
+{{define "content"}}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="sidebar-item"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item active"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item"><i class="fa fa-users"></i> Usuarios</a>
+    <hr style="border-color:var(--mz-border);margin:0.75rem 1rem">
+    <a href="/productos" class="sidebar-item"><i class="fa fa-store"></i> Ver tienda</a>
+  </aside>
+  <div class="admin-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem">
+      <div>
+        <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem">Productos</h2>
+        <p style="color:var(--mz-gray)">Gestión del catálogo</p>
+      </div>
+      <a href="/admin/productos/nuevo" class="btn-primary"><i class="fa fa-plus"></i> Nuevo producto</a>
+    </div>
+
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;overflow:hidden">
+      <table class="mz-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .Datos}}
+          {{range .Datos}}
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.75rem">
+                <div style="width:44px;height:44px;border-radius:8px;overflow:hidden;background:var(--mz-bg);flex-shrink:0">
+                  {{if .Imagen}}
+                    <img src="{{.Imagen}}" alt="" style="width:100%;height:100%;object-fit:cover">
+                  {{else}}
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#d1d5db;font-size:0.9rem"><i class="fa fa-image"></i></div>
+                  {{end}}
+                </div>
+                <span style="font-weight:600;font-size:0.9rem">{{.Nombre}}</span>
+              </div>
+            </td>
+            <td style="color:var(--mz-gray);font-size:0.85rem">{{.Categoria}}</td>
+            <td style="font-weight:700;color:var(--mz-blue)">${{printf "%.2f" .Precio}}</td>
+            <td>
+              <span class="mz-tag tag-{{.EstadoStock}}">{{.Stock}}</span>
+            </td>
+            <td>
+              {{if .Activo}}
+                <span class="mz-tag tag-disponible">Activo</span>
+              {{else}}
+                <span class="mz-tag tag-cancelado">Inactivo</span>
+              {{end}}
+            </td>
+            <td>
+              <div style="display:flex;gap:0.5rem">
+                <a href="/admin/productos/{{.ID}}/editar" class="btn-outline" style="padding:0.3rem 0.7rem;font-size:0.8rem">
+                  <i class="fa fa-pen"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          {{end}}
+          {{else}}
+          <tr><td colspan="6" style="text-align:center;color:var(--mz-gray);padding:2rem">No hay productos.</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,94 @@
+{{define "content"}}
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div style="padding:0 1rem 1.5rem;border-bottom:2px solid var(--mz-border);margin-bottom:0.5rem">
+      <p style="font-size:0.7rem;color:var(--mz-gray);font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:0 0.5rem;margin-bottom:0.5rem">Panel Admin</p>
+    </div>
+    <a href="/admin" class="sidebar-item active"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item"><i class="fa fa-users"></i> Usuarios</a>
+    <hr style="border-color:var(--mz-border);margin:0.75rem 1rem">
+    <a href="/productos" class="sidebar-item"><i class="fa fa-store"></i> Ver tienda</a>
+  </aside>
+
+  <!-- Contenido -->
+  <div class="admin-content">
+    <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.3rem">Dashboard</h2>
+    <p style="color:var(--mz-gray);margin-bottom:2rem">Resumen del sistema MetaZone</p>
+
+    {{if .Datos}}
+    <!-- KPIs -->
+    <div class="columns">
+      <div class="column">
+        <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <p style="font-size:0.8rem;color:var(--mz-gray);font-weight:600;text-transform:uppercase;margin-bottom:0.5rem">Usuarios</p>
+              <p style="font-size:2rem;font-weight:800;font-family:'Syne',sans-serif">{{.Datos.TotalUsuarios}}</p>
+            </div>
+            <div style="width:48px;height:48px;background:var(--mz-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mz-blue);font-size:1.2rem">
+              <i class="fa fa-users"></i>
+            </div>
+          </div>
+          <a href="/admin/usuarios" style="font-size:0.8rem;color:var(--mz-blue);font-weight:600">Ver todos →</a>
+        </div>
+      </div>
+      <div class="column">
+        <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <p style="font-size:0.8rem;color:var(--mz-gray);font-weight:600;text-transform:uppercase;margin-bottom:0.5rem">Productos</p>
+              <p style="font-size:2rem;font-weight:800;font-family:'Syne',sans-serif">{{.Datos.TotalProductos}}</p>
+            </div>
+            <div style="width:48px;height:48px;background:var(--mz-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mz-blue);font-size:1.2rem">
+              <i class="fa fa-box"></i>
+            </div>
+          </div>
+          <a href="/admin/productos" style="font-size:0.8rem;color:var(--mz-blue);font-weight:600">Gestionar →</a>
+        </div>
+      </div>
+      <div class="column">
+        <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:1.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <p style="font-size:0.8rem;color:var(--mz-gray);font-weight:600;text-transform:uppercase;margin-bottom:0.5rem">Pedidos</p>
+              <p style="font-size:2rem;font-weight:800;font-family:'Syne',sans-serif">{{.Datos.TotalPedidos}}</p>
+            </div>
+            <div style="width:48px;height:48px;background:var(--mz-bg);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mz-blue);font-size:1.2rem">
+              <i class="fa fa-receipt"></i>
+            </div>
+          </div>
+          <a href="/admin/pedidos" style="font-size:0.8rem;color:var(--mz-blue);font-weight:600">Ver todos →</a>
+        </div>
+      </div>
+      <div class="column">
+        <div style="background:linear-gradient(135deg,var(--mz-blue),var(--mz-blue-light));border-radius:16px;padding:1.5rem;color:white">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <p style="font-size:0.8rem;opacity:0.8;font-weight:600;text-transform:uppercase;margin-bottom:0.5rem">Ventas totales</p>
+              <p style="font-size:1.7rem;font-weight:800;font-family:'Syne',sans-serif">${{printf "%.2f" .Datos.TotalVentas}}</p>
+            </div>
+            <div style="width:48px;height:48px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">
+              <i class="fa fa-dollar-sign"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{end}}
+
+    <!-- Acciones rápidas -->
+    <div style="margin-top:2rem">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1rem">Acciones rápidas</h3>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <a href="/admin/productos/nuevo" class="btn-primary"><i class="fa fa-plus"></i> Nuevo producto</a>
+        <a href="/admin/stock" class="btn-outline"><i class="fa fa-warehouse"></i> Actualizar stock</a>
+        <a href="/admin/pedidos" class="btn-outline"><i class="fa fa-receipt"></i> Ver pedidos</a>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

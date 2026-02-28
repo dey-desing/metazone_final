@@ -1,0 +1,59 @@
+{{define "content"}}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="sidebar-item"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item active"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item"><i class="fa fa-users"></i> Usuarios</a>
+  </aside>
+  <div class="admin-content">
+    <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.3rem">Control de Stock</h2>
+    <p style="color:var(--mz-gray);margin-bottom:2rem">Actualiza las unidades disponibles de cada producto</p>
+
+    <!-- Leyenda -->
+    <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <span class="mz-tag tag-disponible"><i class="fa fa-circle" style="font-size:0.5rem"></i> Stock OK (≥5)</span>
+      <span class="mz-tag tag-bajo"><i class="fa fa-triangle-exclamation"></i> Stock bajo (1-4)</span>
+      <span class="mz-tag tag-agotado"><i class="fa fa-xmark"></i> Agotado</span>
+    </div>
+
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;overflow:hidden">
+      <table class="mz-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Estado</th>
+            <th>Stock actual</th>
+            <th>Actualizar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .Datos}}
+          {{range .Datos}}
+          <tr>
+            <td style="font-weight:600">{{.Nombre}}</td>
+            <td><span class="mz-tag tag-{{.EstadoStock}}">{{.EstadoStock}}</span></td>
+            <td>
+              <span style="font-size:1.1rem;font-weight:800;{{if eq .Stock 0}}color:#ef4444{{else if lt .Stock 5}}color:#d97706{{else}}color:#059669{{end}}">
+                {{.Stock}}
+              </span>
+            </td>
+            <td>
+              <form action="/admin/stock/{{.ID}}" method="POST" style="display:flex;gap:0.5rem;align-items:center">
+                <input type="number" name="stock" value="{{.Stock}}" min="0"
+                       style="width:80px;border:2px solid var(--mz-border);border-radius:8px;padding:0.3rem 0.5rem;font-size:0.9rem;text-align:center">
+                <button type="submit" class="btn-primary" style="padding:0.35rem 0.8rem;font-size:0.8rem">
+                  <i class="fa fa-check"></i> Actualizar
+                </button>
+              </form>
+            </td>
+          </tr>
+          {{end}}
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

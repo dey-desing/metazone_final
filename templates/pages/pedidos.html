@@ -1,0 +1,56 @@
+{{define "content"}}
+<div style="padding:2rem 1.5rem">
+  <div class="container">
+    <div class="page-hero">
+      <h1><i class="fa fa-box"></i> Mis pedidos</h1>
+      <p>Historial de todas tus compras</p>
+    </div>
+
+    {{if .Datos}}
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;overflow:hidden">
+      <table class="mz-table">
+        <thead>
+          <tr>
+            <th>Pedido</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Pago</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Datos}}
+          <tr>
+            <td><strong>#{{.ID}}</strong></td>
+            <td style="color:var(--mz-gray)">{{.CreadoEn.Format "02/01/2006"}}</td>
+            <td style="font-weight:700;color:var(--mz-blue)">${{printf "%.2f" .Total}}</td>
+            <td>
+              {{if eq .MetodoPago "tarjeta"}}<i class="fa fa-credit-card"></i> Tarjeta
+              {{else if eq .MetodoPago "transferencia"}}<i class="fa fa-building-columns"></i> Transferencia
+              {{else}}<i class="fa fa-house"></i> Contra entrega{{end}}
+            </td>
+            <td>
+              <span class="mz-tag tag-{{.Estado}}">{{.Estado}}</span>
+            </td>
+            <td>
+              <a href="/pedidos/{{.ID}}" class="btn-outline" style="padding:0.3rem 0.8rem;font-size:0.8rem">
+                Ver detalle
+              </a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    {{else}}
+    <div style="text-align:center;padding:4rem;background:white;border-radius:20px;border:2px solid var(--mz-border)">
+      <i class="fa fa-box-open" style="font-size:3rem;color:#d1d5db;margin-bottom:1rem"></i>
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.5rem">Aún no tienes pedidos</h3>
+      <p style="color:var(--mz-gray);margin-bottom:1.5rem">¡Haz tu primera compra!</p>
+      <a href="/productos" class="btn-primary"><i class="fa fa-store"></i> Ir a la tienda</a>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}

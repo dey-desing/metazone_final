@@ -1,0 +1,78 @@
+{{define "content"}}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="sidebar-item"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item active"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item"><i class="fa fa-users"></i> Usuarios</a>
+  </aside>
+  <div class="admin-content">
+    <a href="/admin/productos" style="color:var(--mz-gray);font-size:0.85rem;display:inline-flex;align-items:center;gap:0.4rem;margin-bottom:1.5rem">
+      <i class="fa fa-arrow-left"></i> Volver a productos
+    </a>
+    <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:2rem">
+      {{if .Datos.Producto}}Editar producto{{else}}Nuevo producto{{end}}
+    </h2>
+
+    {{if .Error}}
+    <div class="mz-alert error"><i class="fa fa-circle-exclamation"></i> {{.Error}}</div>
+    {{end}}
+
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;padding:2rem;max-width:700px">
+      <form action="/admin/productos/nuevo" method="POST">
+        <div class="columns">
+          <div class="column is-8">
+            <div class="form-group">
+              <label class="mz-label">Nombre del producto *</label>
+              <input type="text" name="nombre" class="mz-input" placeholder="Ej: Laptop UltraSlim X1" required>
+            </div>
+          </div>
+          <div class="column is-4">
+            <div class="form-group">
+              <label class="mz-label">Categoría</label>
+              <select name="categoria_id" class="mz-input">
+                <option value="">Sin categoría</option>
+                {{if .Datos}}
+                {{range .Datos}}
+                <option value="{{.ID}}">{{.Nombre}}</option>
+                {{end}}
+                {{end}}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="mz-label">Descripción</label>
+          <textarea name="descripcion" class="mz-input" rows="3" placeholder="Describe el producto..."></textarea>
+        </div>
+        <div class="columns">
+          <div class="column">
+            <div class="form-group">
+              <label class="mz-label">Precio (USD) *</label>
+              <input type="number" name="precio" class="mz-input" placeholder="0.00" step="0.01" min="0" required>
+            </div>
+          </div>
+          <div class="column">
+            <div class="form-group">
+              <label class="mz-label">Stock inicial</label>
+              <input type="number" name="stock" class="mz-input" placeholder="0" min="0" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="mz-label">URL de imagen</label>
+          <input type="url" name="imagen" class="mz-input" placeholder="https://ejemplo.com/imagen.jpg">
+          <p style="font-size:0.75rem;color:var(--mz-gray);margin-top:0.3rem">URL de una imagen del producto (opcional)</p>
+        </div>
+        <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+          <button type="submit" class="btn-primary" style="padding:0.7rem 1.5rem">
+            <i class="fa fa-save"></i> Guardar producto
+          </button>
+          <a href="/admin/productos" class="btn-outline" style="padding:0.65rem 1.5rem">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{{end}}

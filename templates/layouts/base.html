@@ -1,0 +1,443 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Titulo}}</title>
+
+  <!-- Bulma CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Variables de color MetaZone ── */
+    :root {
+      --mz-blue:      #3847e0;
+      --mz-blue-dark: #2a35c4;
+      --mz-blue-light:#5a69ee;
+      --mz-bg:        #f4f5ff;
+      --mz-text:      #1a1a2e;
+      --mz-gray:      #6b7280;
+      --mz-white:     #ffffff;
+      --mz-border:    #e2e5ff;
+      --mz-success:   #10b981;
+      --mz-danger:    #ef4444;
+      --mz-warning:   #f59e0b;
+    }
+
+    /* ── Tipografía global ── */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--mz-bg);
+      color: var(--mz-text);
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: var(--mz-white);
+      border-bottom: 2px solid var(--mz-border);
+      box-shadow: 0 2px 20px rgba(56,71,224,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 1.5rem;
+    }
+    .navbar-brand .brand-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--mz-blue);
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .brand-logo .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--mz-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+    }
+    .navbar-item {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--mz-text);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .navbar-item:hover { background: var(--mz-bg); color: var(--mz-blue); }
+    .navbar-item.is-active { color: var(--mz-blue); }
+
+    /* Búsqueda en navbar */
+    .nav-search { position: relative; }
+    .nav-search input {
+      border: 2px solid var(--mz-border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem 0.4rem 2.2rem;
+      font-size: 0.85rem;
+      width: 220px;
+      transition: border-color 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nav-search input:focus { border-color: var(--mz-blue); outline: none; }
+    .nav-search .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mz-gray);
+      font-size: 0.8rem;
+    }
+
+    /* Badge del carrito */
+    .cart-badge {
+      position: relative;
+      display: inline-flex;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--mz-blue);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ── Botones ── */
+    .btn-primary {
+      background: var(--mz-blue);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.4rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary:hover {
+      background: var(--mz-blue-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(56,71,224,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--mz-blue);
+      border: 2px solid var(--mz-blue);
+      border-radius: 10px;
+      padding: 0.55rem 1.4rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-outline:hover { background: var(--mz-blue); color: white; }
+
+    /* ── Cards ── */
+    .mz-card {
+      background: var(--mz-white);
+      border: 1.5px solid var(--mz-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.25s;
+    }
+    .mz-card:hover {
+      border-color: var(--mz-blue-light);
+      box-shadow: 0 8px 32px rgba(56,71,224,0.12);
+      transform: translateY(-3px);
+    }
+
+    /* ── Alertas ── */
+    .mz-alert {
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .mz-alert.error   { background: #fef2f2; border: 1.5px solid #fecaca; color: #dc2626; }
+    .mz-alert.success { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #16a34a; }
+
+    /* ── Formularios ── */
+    .mz-input {
+      border: 2px solid var(--mz-border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      width: 100%;
+      transition: border-color 0.2s;
+      background: var(--mz-white);
+    }
+    .mz-input:focus { border-color: var(--mz-blue); outline: none; box-shadow: 0 0 0 3px rgba(56,71,224,0.08); }
+    .mz-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--mz-text);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+
+    /* ── Tags de estado ── */
+    .mz-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+    }
+    .tag-pendiente  { background: #fef3c7; color: #d97706; }
+    .tag-procesando { background: #dbeafe; color: #2563eb; }
+    .tag-enviado    { background: #e0e7ff; color: #4f46e5; }
+    .tag-entregado  { background: #d1fae5; color: #059669; }
+    .tag-cancelado  { background: #fee2e2; color: #dc2626; }
+    .tag-disponible { background: #d1fae5; color: #059669; }
+    .tag-bajo       { background: #fef3c7; color: #d97706; }
+    .tag-agotado    { background: #fee2e2; color: #dc2626; }
+
+    /* ── Footer ── */
+    .mz-footer {
+      background: var(--mz-text);
+      color: #9ca3af;
+      padding: 2.5rem 1.5rem 1.5rem;
+      margin-top: 5rem;
+    }
+    .mz-footer .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: white;
+    }
+    .mz-footer a { color: #9ca3af; transition: color 0.2s; }
+    .mz-footer a:hover { color: var(--mz-blue-light); }
+
+    /* ── Página admin sidebar ── */
+    .admin-layout { display: flex; min-height: calc(100vh - 64px); }
+    .admin-sidebar {
+      width: 240px;
+      background: var(--mz-white);
+      border-right: 2px solid var(--mz-border);
+      padding: 1.5rem 0;
+      flex-shrink: 0;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      color: var(--mz-gray);
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      border-left: 3px solid transparent;
+    }
+    .sidebar-item:hover, .sidebar-item.active {
+      color: var(--mz-blue);
+      background: var(--mz-bg);
+      border-left-color: var(--mz-blue);
+    }
+    .sidebar-item i { width: 18px; text-align: center; }
+    .admin-content { flex: 1; padding: 2rem; overflow-x: auto; }
+
+    /* ── Tabla admin ── */
+    .mz-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--mz-white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--mz-border);
+    }
+    .mz-table th {
+      background: var(--mz-bg);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--mz-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--mz-border);
+    }
+    .mz-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--mz-border);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    .mz-table tr:last-child td { border-bottom: none; }
+    .mz-table tr:hover td { background: #fafbff; }
+
+    /* ── Sección hero (título de página) ── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--mz-blue) 0%, var(--mz-blue-light) 100%);
+      padding: 2.5rem 2rem;
+      color: white;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+    }
+    .page-hero h1 { font-size: 1.8rem; font-weight: 800; color: white; }
+    .page-hero p  { opacity: 0.85; margin-top: 0.3rem; }
+
+    @media (max-width: 768px) {
+      .admin-sidebar { display: none; }
+      .nav-search input { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!--  NAVBAR                                                 -->
+
+<nav class="navbar" role="navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="/">
+      <span class="brand-logo">
+        <span style="font-size:1.4rem;font-weight:800;color:var(--mz-blue)">MetaZone</span>
+      </span>
+    </a>
+    <!-- Botón hamburger para móvil -->
+    <a role="button" class="navbar-burger" id="navBurger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </a>
+  </div>
+
+  <div class="navbar-menu" id="navMenu">
+    <div class="navbar-start">
+      <a class="navbar-item" href="/productos">
+        <i class="fa fa-store" style="margin-right:0.4rem"></i> Tienda
+      </a>
+      <!-- Buscador -->
+      <div class="navbar-item">
+        <form action="/buscar" method="GET" class="nav-search">
+          <i class="fa fa-search search-icon"></i>
+          <input type="text" name="q" placeholder="Buscar productos...">
+        </form>
+      </div>
+    </div>
+
+    <div class="navbar-end">
+      {{if .Usuario}}
+        <!-- Usuario autenticado -->
+        <a class="navbar-item" href="/carrito">
+          <span class="cart-badge">
+            <i class="fa fa-shopping-cart"></i>
+            {{if gt .CarritoTotal 0}}
+              <span class="cart-count">{{.CarritoTotal}}</span>
+            {{end}}
+          </span>
+          <span style="margin-left:0.5rem">Carrito</span>
+        </a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">
+            <i class="fa fa-user-circle" style="margin-right:0.4rem;color:var(--mz-blue)"></i>
+            {{.Usuario.Nombre}}
+          </a>
+          <div class="navbar-dropdown is-right">
+            <a class="navbar-item" href="/pedidos"><i class="fa fa-box" style="margin-right:0.5rem"></i>Mis pedidos</a>
+            <a class="navbar-item" href="/perfil"><i class="fa fa-cog" style="margin-right:0.5rem"></i>Mi perfil</a>
+            {{if .EsAdmin}}
+              <hr class="navbar-divider">
+              <a class="navbar-item" href="/admin" style="color:var(--mz-blue);font-weight:600">
+                <i class="fa fa-shield-halved" style="margin-right:0.5rem"></i>Admin Panel
+              </a>
+            {{end}}
+            <hr class="navbar-divider">
+            <a class="navbar-item" href="/logout" style="color:#ef4444">
+              <i class="fa fa-right-from-bracket" style="margin-right:0.5rem"></i>Cerrar sesión
+            </a>
+          </div>
+        </div>
+      {{else}}
+        <!-- No autenticado -->
+        <div class="navbar-item">
+          <a href="/login" class="btn-outline" style="padding:0.45rem 1rem;font-size:0.85rem">Ingresar</a>
+        </div>
+        <div class="navbar-item">
+          <a href="/registro" class="btn-primary" style="padding:0.45rem 1rem;font-size:0.85rem">Registrarse</a>
+        </div>
+      {{end}}
+    </div>
+  </div>
+</nav>
+
+<!--  CONTENIDO DE LA PÁGINA                                 -->
+
+<main>
+  {{template "content" .}}
+</main>
+
+<!--  FOOTER                                                 -->
+
+<footer class="mz-footer">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-4">
+        <p class="footer-brand">MetaZone</p>
+        <p style="margin-top:0.5rem;font-size:0.85rem">Tu tienda e-commerce de confianza.</p>
+      </div>
+      <div class="column">
+        <p style="color:white;font-weight:600;margin-bottom:0.5rem">Tienda</p>
+        <p><a href="/productos">Productos</a></p>
+        <p><a href="/buscar">Buscar</a></p>
+      </div>
+      <div class="column">
+        <p style="color:white;font-weight:600;margin-bottom:0.5rem">Mi cuenta</p>
+        <p><a href="/pedidos">Mis pedidos</a></p>
+        <p><a href="/perfil">Perfil</a></p>
+      </div>
+    </div>
+    <hr style="border-color:#374151;margin:1.5rem 0">
+    <p style="text-align:center;font-size:0.8rem">© 2026 MetaZone — Sistema de Gestión de E-commerce</p>
+  </div>
+</footer>
+
+<script>
+  // Toggle menú hamburger en móvil
+  document.getElementById('navBurger')?.addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('is-active');
+    document.getElementById('navBurger').classList.toggle('is-active');
+  });
+</script>
+</body>
+</html>
+{{end}}

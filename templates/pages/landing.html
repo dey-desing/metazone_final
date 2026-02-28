@@ -1,0 +1,231 @@
+{{define "content"}}
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(56,71,224,0.3) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(90,105,238,0.2) 0%, transparent 70%);
+    bottom: -50px; left: 10%;
+    border-radius: 50%;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero-text h1 span { color: #5a69ee; }
+  .hero-text p { color: #9ca3af; font-size: 1.1rem; margin-bottom: 2rem; max-width: 480px; }
+  .hero-badges { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .hero-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    color: white;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hero-image {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .floating-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 1.5rem;
+    color: white;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  .features-section { padding: 4rem 1.5rem; }
+  .feature-card {
+    background: white;
+    border: 2px solid var(--mz-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .feature-card:hover { border-color: var(--mz-blue); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(56,71,224,0.12); }
+  .feature-icon {
+    width: 56px; height: 56px;
+    background: var(--mz-bg);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.4rem;
+    color: var(--mz-blue);
+  }
+  .products-section { padding: 0 1.5rem 4rem; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .product-img {
+    width: 100%; height: 200px;
+    object-fit: cover;
+    background: var(--mz-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<!-- ── HERO ── -->
+<section class="hero-section">
+  <div class="container">
+    <div class="columns is-vcentered">
+      <div class="column is-7 hero-text">
+        <h1>El mejor<br><span>e-commerce</span> está aquí</h1>
+        <p>Productos de calidad, entregas rápidas. Todo al mejor precio.</p>
+        <div class="hero-badges">
+          <span class="hero-badge"><i class="fa fa-truck"></i> Envío gratis +$100</span>
+          <span class="hero-badge"><i class="fa fa-shield-halved"></i> Pago seguro</span>
+          <span class="hero-badge"><i class="fa fa-rotate-left"></i> Devolución rápida</span>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/productos" class="btn-primary" style="background:var(--mz-blue-light);font-size:1rem;padding:0.75rem 1.8rem">
+            <i class="fa fa-store"></i> Ver productos
+          </a>
+          <a href="/registro" class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:white;font-size:1rem;padding:0.7rem 1.8rem">
+            Crear cuenta
+          </a>
+        </div>
+      </div>
+      <div class="column is-5 hero-image is-hidden-mobile">
+        <div class="floating-card">
+          <p style="opacity:0.7;font-size:0.8rem;margin-bottom:0.5rem">PRODUCTOS DESTACADOS</p>
+          <p style="font-size:1.6rem;font-weight:800">+500 artículos</p>
+          <p style="opacity:0.7;font-size:0.85rem;margin-top:0.3rem">Electrónica, ropa, deporte y más</p>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem">
+            <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:0.4rem 0.8rem;font-size:0.8rem">💻 Tecnología</div>
+            <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:0.4rem 0.8rem;font-size:0.8rem">👟 Moda</div>
+            <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:0.4rem 0.8rem;font-size:0.8rem">🏠 Hogar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section">
+  <div class="container">
+    <div class="columns">
+      <div class="column">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-truck-fast"></i></div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.4rem">Envío rápido</h3>
+          <p style="color:var(--mz-gray);font-size:0.88rem">Gratis en compras mayores a $100</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-lock"></i></div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.4rem">Pago seguro</h3>
+          <p style="color:var(--mz-gray);font-size:0.88rem">Tarjeta, transferencia o contra entrega</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-headset"></i></div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.4rem">Soporte 24/7</h3>
+          <p style="color:var(--mz-gray);font-size:0.88rem">Estamos disponibles para ayudarte</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-rotate-left"></i></div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.4rem">Devoluciones</h3>
+          <p style="color:var(--mz-gray);font-size:0.88rem">30 días para cambios</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTOS DESTACADOS ── -->
+{{if .Datos}}
+<section class="products-section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem">
+      <div>
+        <h2 class="section-title">Productos destacados</h2>
+        <p style="color:var(--mz-gray)">Los más vendidos de la semana</p>
+      </div>
+      <a href="/productos" class="btn-outline">Ver todos <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="columns is-multiline">
+      {{range .Datos}}
+      <div class="column is-3-desktop is-6-tablet is-12-mobile">
+        <div class="mz-card">
+          <div class="product-img">
+            {{if .Imagen}}
+              <img src="{{.Imagen}}" alt="{{.Nombre}}" style="width:100%;height:200px;object-fit:cover">
+            {{else}}
+              <i class="fa fa-image" style="font-size:2rem;color:#d1d5db"></i>
+            {{end}}
+          </div>
+          <div style="padding:1rem">
+            <p style="font-size:0.75rem;color:var(--mz-blue);font-weight:600;margin-bottom:0.3rem">{{.Categoria}}</p>
+            <h4 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.5rem;font-size:0.95rem">{{.Nombre}}</h4>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:1.1rem;font-weight:800;color:var(--mz-blue)">${{printf "%.2f" .Precio}}</span>
+              <a href="/productos/{{.ID}}" class="btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem">
+                <i class="fa fa-eye"></i> Ver
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+<!-- ── CTA FINAL ── -->
+<section style="background:linear-gradient(135deg,var(--mz-blue),var(--mz-blue-light));padding:3rem 1.5rem;text-align:center">
+  <div class="container">
+    <h2 style="font-family:'Syne',sans-serif;font-size:2rem;color:white;font-weight:800;margin-bottom:0.5rem">
+      ¿Listo para empezar?
+    </h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:1.5rem">Crea tu cuenta y empieza a comprar hoy mismo</p>
+    <a href="/registro" style="background:white;color:var(--mz-blue);border-radius:10px;padding:0.75rem 2rem;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;text-decoration:none">
+      Crear cuenta →
+    </a>
+  </div>
+</section>
+{{end}}

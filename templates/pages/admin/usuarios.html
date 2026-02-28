@@ -1,0 +1,63 @@
+{{define "content"}}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <a href="/admin" class="sidebar-item"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a href="/admin/productos" class="sidebar-item"><i class="fa fa-box"></i> Productos</a>
+    <a href="/admin/stock" class="sidebar-item"><i class="fa fa-warehouse"></i> Stock</a>
+    <a href="/admin/pedidos" class="sidebar-item"><i class="fa fa-receipt"></i> Pedidos</a>
+    <a href="/admin/usuarios" class="sidebar-item active"><i class="fa fa-users"></i> Usuarios</a>
+  </aside>
+  <div class="admin-content">
+    <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:0.3rem">Usuarios</h2>
+    <p style="color:var(--mz-gray);margin-bottom:2rem">Todos los usuarios registrados</p>
+
+    <div style="background:white;border:2px solid var(--mz-border);border-radius:16px;overflow:hidden">
+      <table class="mz-table">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Registro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{if .Datos}}
+          {{range .Datos}}
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.75rem">
+                <div style="width:36px;height:36px;background:var(--mz-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;flex-shrink:0">
+                  {{slice .Nombre 0 1}}
+                </div>
+                <span style="font-weight:600;font-size:0.9rem">{{.NombreCompleto}}</span>
+              </div>
+            </td>
+            <td style="color:var(--mz-gray);font-size:0.85rem">{{.Email}}</td>
+            <td>
+              {{if .EsAdmin}}
+                <span class="mz-tag tag-procesando"><i class="fa fa-shield-halved"></i> Admin</span>
+              {{else}}
+                <span class="mz-tag tag-disponible"><i class="fa fa-user"></i> Cliente</span>
+              {{end}}
+            </td>
+            <td>
+              {{if .Activo}}
+                <span class="mz-tag tag-disponible">Activo</span>
+              {{else}}
+                <span class="mz-tag tag-agotado">Inactivo</span>
+              {{end}}
+            </td>
+            <td style="color:var(--mz-gray);font-size:0.82rem">{{.CreadoEn.Format "02/01/2006"}}</td>
+          </tr>
+          {{end}}
+          {{else}}
+          <tr><td colspan="5" style="text-align:center;color:var(--mz-gray);padding:2rem">No hay usuarios.</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

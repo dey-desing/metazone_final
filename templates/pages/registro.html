@@ -1,0 +1,77 @@
+{{define "content"}}
+<style>
+  .auth-page {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background: radial-gradient(ellipse at 60% 0%, rgba(56,71,224,0.08) 0%, transparent 60%);
+  }
+  .auth-card {
+    background: white;
+    border: 2px solid var(--mz-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 60px rgba(56,71,224,0.08);
+  }
+  .auth-header { text-align: center; margin-bottom: 2rem; }
+  .auth-header h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .auth-header p { color: var(--mz-gray); font-size: 0.9rem; }
+</style>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div style="font-size:2rem;margin-bottom:0.5rem">⚡</div>
+      <h2>Crear cuenta</h2>
+      <p>Únete a MetaZone y empieza a comprar</p>
+    </div>
+
+    {{if .Error}}
+    <div class="mz-alert error">
+      <i class="fa fa-circle-exclamation"></i> {{.Error}}
+    </div>
+    {{end}}
+
+    <form action="/registro" method="POST">
+      <div class="columns">
+        <div class="column">
+          <div class="form-group">
+            <label class="mz-label">Nombre</label>
+            <input type="text" name="nombre" class="mz-input" placeholder="Juan" required>
+          </div>
+        </div>
+        <div class="column">
+          <div class="form-group">
+            <label class="mz-label">Apellido</label>
+            <input type="text" name="apellido" class="mz-input" placeholder="Pérez" required>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="mz-label">Email</label>
+        <input type="email" name="email" class="mz-input" placeholder="juan@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="mz-label">Contraseña</label>
+        <input type="password" name="password" class="mz-input" placeholder="Mínimo 6 caracteres" required>
+      </div>
+      <div class="form-group">
+        <label class="mz-label">Confirmar contraseña</label>
+        <input type="password" name="confirmar_password" class="mz-input" placeholder="Repite la contraseña" required>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:0.75rem;font-size:1rem;margin-top:0.5rem">
+        <i class="fa fa-user-plus"></i> Crear cuenta
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:1.5rem;font-size:0.88rem;color:var(--mz-gray)">
+      ¿Ya tienes cuenta? <a href="/login" style="color:var(--mz-blue);font-weight:600">Inicia sesión</a>
+    </p>
+  </div>
+</div>
+{{end}}
